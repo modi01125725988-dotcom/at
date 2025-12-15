@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | لوحة تحكم المدير - Etlob Ya Fandem</title>
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🔐 Admin Panel | لوحة المدير</h1>
+            </div>
+            <div class="admin-info">
+                <span>Administrator | المدير</span>
+                <button class="logout-btn" onclick="adminLogout()">Logout | خروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="admin-header">
+        <div class="container">
+            <h1>Admin Control Panel | لوحة التحكم الكاملة</h1>
+            <p>Full access to all system data | وصول كامل لجميع بيانات النظام</p>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Content -->
+    <section class="admin-content">
+        <div class="container">
+            <!-- Global Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminTotalCustomers">0</span>
+                        <p>Total Customers | إجمالي العملاء</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminTotalOrders">0</span>
+                        <p>Total Orders | إجمالي الطلبات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminCompletedOrders">0</span>
+                        <p>Completed Orders | الطلبات المُنفذة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminPendingOrders">0</span>
+                        <p>Pending Orders | الطلبات المعلقة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminTodayOrders">0</span>
+                        <p>Today's Orders | طلبات اليوم</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="adminSatisfactionRate">0</span>
+                        <p>Satisfaction Rate | نسبة الرضا</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-bar">
+                <button class="action-btn" onclick="showAllCustomers()">
+                    👥 View All Customers | عرض جميع العملاء
+                </button>
+                <button class="action-btn" onclick="exportToExcel()">
+                    📊 Export to Excel | تصدير إلى Excel
+                </button>
+                <button class="action-btn" onclick="exportToWord()">
+                    📄 Export to Word | تصدير إلى Word
+                </button>
+                <button class="action-btn" onclick="printAllOrders()">
+                    🖨️ Print All Orders | طباعة جميع الطلبات
+                </button>
+                <button class="action-btn" onclick="refreshData()">
+                    🔄 Refresh Data | تحديث البيانات
+                </button>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('all-orders')">All Orders | جميع الطلبات</button>
+                <button class="tab-btn" onclick="switchTab('today-orders')">Today's Orders | طلبات اليوم</button>
+                <button class="tab-btn" onclick="switchTab('customers')">Customers | العملاء</button>
+                <button class="tab-btn" onclick="switchTab('settings')">Settings | الإعدادات</button>
+            </div>
+
+            <!-- Tab Content: All Orders -->
+            <div id="all-orders" class="tab-content active">
+                <div class="section-header">
+                    <h2>All Orders | جميع الطلبات</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchOrders" placeholder="Search orders... | بحث في الطلبات..." onkeyup="searchOrders()">
+                    </div>
+                </div>
+                <div class="orders-filters">
+                    <button class="filter-btn active" onclick="filterAdminOrders('all')">All | الكل</button>
+                    <button class="filter-btn" onclick="filterAdminOrders('pending')">Pending | معلقة</button>
+                    <button class="filter-btn" onclick="filterAdminOrders('in_progress')">In Progress | جاري التنفيذ</button>
+                    <button class="filter-btn" onclick="filterAdminOrders('completed')">Completed | مُنفذة</button>
+                    <button class="filter-btn" onclick="filterAdminOrders('cancelled')">Cancelled | ملغاة</button>
+                </div>
+                <div id="adminOrdersList" class="admin-orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Today's Orders -->
+            <div id="today-orders" class="tab-content">
+                <div class="section-header">
+                    <h2>Today's Orders | طلبات اليوم</h2>
+                    <p id="todayDate"></p>
+                </div>
+                <div id="todayOrdersList" class="admin-orders-list">
+                    <!-- Today's orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Customers -->
+            <div id="customers" class="tab-content">
+                <div class="section-header">
+                    <h2>Customers Management | إدارة العملاء</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchCustomers" placeholder="Search customers... | بحث في العملاء..." onkeyup="searchCustomers()">
+                    </div>
+                </div>
+                <div id="customersList" class="customers-list">
+                    <!-- Customers will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Settings -->
+            <div id="settings" class="tab-content">
+                <div class="section-header">
+                    <h2>System Settings | إعدادات النظام</h2>
+                </div>
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <h3>Email Notifications | الإشعارات البريدية</h3>
+                        <p>Admin Email: admin@etlobyafandem.com</p>
+                        <label class="switch">
+                            <input type="checkbox" id="emailNotifications" checked onchange="toggleEmailNotifications()">
+                            <span class="slider"></span>
+                        </label>
+                        <p class="small-text">Receive email notifications for new orders | استقبال إشعارات بالطلبات الجديدة</p>
+                    </div>
+                    <div class="setting-item">
+                        <h3>Auto-Refresh | التحديث التلقائي</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="autoRefresh" checked onchange="toggleAutoRefresh()">
+                            <span class="slider"></span>
+                        </label>
+                        <p class="small-text">Automatically refresh orders every 30 seconds | تحديث الطلبات تلقائياً كل 30 ثانية</p>
+                    </div>
+                    <div class="setting-item">
+                        <h3>Database Backup | نسخ احتياطي للبيانات</h3>
+                        <button class="action-btn" onclick="backupDatabase()">
+                            💾 Backup Now | نسخ احتياطي الآن
+                        </button>
+                        <p class="small-text">Create a backup of all data | إنشاء نسخة احتياطية من جميع البيانات</p>
+                    </div>
+                    <div class="setting-item">
+                        <h3>Clear Test Data | مسح البيانات التجريبية</h3>
+                        <button class="action-btn danger" onclick="clearTestData()">
+                            🗑️ Clear Test Data | مسح البيانات التجريبية
+                        </button>
+                        <p class="small-text warning">Warning: This will remove all test orders | تحذير: سيتم حذف جميع الطلبات التجريبية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="modal hidden">
+        <div class="modal-content large">
+            <span class="close" onclick="closeOrderDetailsModal()">&times;</span>
+            <div id="orderDetailsContent">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div id="editOrderModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditOrderModal()">&times;</span>
+            <h2>Edit Order | تعديل الطلب</h2>
+            <form id="editOrderForm" onsubmit="handleEditOrder(event)">
+                <input type="hidden" id="editOrderId">
+                <div class="form-group">
+                    <label>Order Status | حالة الطلب</label>
+                    <select id="editOrderStatus" required>
+                        <option value="pending">Pending | معلق</option>
+                        <option value="in_progress">In Progress | جاري التنفيذ</option>
+                        <option value="completed">Completed | مُنفذ</option>
+                        <option value="cancelled">Cancelled | ملغي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Order Details | تفاصيل الطلب</label>
+                    <textarea id="editOrderDetails" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Admin Notes | ملاحظات المدير</label>
+                    <textarea id="editOrderNotes" rows="2" placeholder="Add admin notes..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Changes | حفظ التغييرات</button>
+                    <button type="button" class="cancel-btn" onclick="closeEditOrderModal()">Cancel | إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div id="customerModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeCustomerModal()">&times;</span>
+            <div id="customerModalContent">
+                <!-- Customer details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Etlob Ya Fandem - Admin Panel | جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/database.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

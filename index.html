@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etlob Ya Fandem - Order Now | اطلب يا فندم</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo" id="logo" title="Click for admin access">
+                <h1>🍕 Etlob Ya Fandem</h1>
+                <p class="logo-subtitle">Order now & enjoy | اطلب الآن واستمتع</p>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home | الرئيسية</a>
+                <a href="#features">Features | المميزات</a>
+                <a href="#contact">Contact | تواصل</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Etlob Ya Fandem</h1>
+            <p class="hero-subtitle">مرحباً بك في اطلب يا فندم</p>
+            <h2 class="hero-description">Your favorite food delivered to your doorstep</h2>
+            <p class="hero-description-ar">طعامك المفضل يصلك حتى باب بيتك</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalCustomers">0</span>
+                    <p>Happy Customers | عملاء سعداء</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalOrders">0</span>
+                    <p>Orders Delivered | طلبات مُنفذة</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="satisfactionRate">0</span>
+                    <p>Satisfaction Rate | نسبة الرضا</p>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToAuth()">Order Now | اطلب الآن</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us? | لماذا تختارنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Fast Delivery</h3>
+                    <p class="ar-text">توصيل سريع</p>
+                    <p>Get your order in 30 minutes or less</p>
+                    <p class="ar-text">احصل على طلبك خلال 30 دقيقة أو أقل</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Quality Food</h3>
+                    <p class="ar-text">طعام عالي الجودة</p>
+                    <p>Fresh ingredients, delicious taste</p>
+                    <p class="ar-text">مكونات طازجة وطعم لذيذ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Best Prices</h3>
+                    <p class="ar-text">أفضل الأسعار</p>
+                    <p>Affordable prices for everyone</p>
+                    <p class="ar-text">أسعار مناسبة للجميع</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payment</h3>
+                    <p class="ar-text">دفع آمن</p>
+                    <p>Your data is safe with us</p>
+                    <p class="ar-text">بياناتك آمنة معنا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Section -->
+    <section class="auth-section" id="auth">
+        <div class="container">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <h2>Login | تسجيل الدخول</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email | البريد الإلكتروني</label>
+                            <input type="email" id="loginEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password | كلمة المرور</label>
+                            <input type="password" id="loginPassword" required placeholder="********">
+                        </div>
+                        <button type="submit" class="auth-button">Login | دخول</button>
+                        <p class="auth-switch">
+                            Don't have an account? | ليس لديك حساب؟
+                            <a href="#" onclick="switchToRegister()">Register | سجل الآن</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form hidden" id="registerForm">
+                    <h2>Register | تسجيل حساب جديد</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name | الاسم الكامل</label>
+                            <input type="text" id="registerName" required placeholder="Ahmed Ali">
+                        </div>
+                        <div class="form-group">
+                            <label>Email | البريد الإلكتروني</label>
+                            <input type="email" id="registerEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone | رقم الهاتف</label>
+                            <input type="tel" id="registerPhone" required placeholder="+20 123 456 7890">
+                        </div>
+                        <div class="form-group">
+                            <label>Password | كلمة المرور</label>
+                            <input type="password" id="registerPassword" required placeholder="********">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password | تأكيد كلمة المرور</label>
+                            <input type="password" id="registerConfirmPassword" required placeholder="********">
+                        </div>
+                        <button type="submit" class="auth-button">Register | تسجيل</button>
+                        <p class="auth-switch">
+                            Already have an account? | لديك حساب بالفعل؟
+                            <a href="#" onclick="switchToLogin()">Login | سجل الدخول</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us | تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <p>+20 1125725988</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <p>mahmoudmodi922@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <p>Cairo, Egypt | القاهرة، مصر</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Etlob Ya Fandem. All rights reserved | جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal (Hidden) -->
+    <div id="adminModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2>Admin Access | دخول المدير</h2>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>Admin Code | كود المدير</label>
+                    <input type="text" id="adminCode" required placeholder="Enter code">
+                </div>
+                <div class="form-group">
+                    <label>Admin Password | كلمة مرور المدير</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="auth-button">Access | دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

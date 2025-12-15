@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | لوحة التحكم - Etlob Ya Fandem</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🍕 Etlob Ya Fandem</h1>
+            </div>
+            <div class="user-info">
+                <span id="userName">Welcome | مرحباً</span>
+                <button class="logout-btn" onclick="logout()">Logout | تسجيل الخروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1>My Dashboard | لوحة التحكم الخاصة بي</h1>
+            <p id="userEmail">user@example.com</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="userTotalOrders">0</span>
+                        <p>Total Orders | إجمالي الطلبات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="userCompletedOrders">0</span>
+                        <p>Completed | المُنفذة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="userPendingOrders">0</span>
+                        <p>Pending | قيد التنفيذ</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="userCancelledOrders">0</span>
+                        <p>Cancelled | الملغاة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Order Button -->
+            <div class="action-bar">
+                <button class="new-order-btn" onclick="showNewOrderForm()">
+                    ➕ New Order | طلب جديد
+                </button>
+            </div>
+
+            <!-- New Order Form (Hidden by default) -->
+            <div id="newOrderForm" class="new-order-form hidden">
+                <h2>Create New Order | إنشاء طلب جديد</h2>
+                <form onsubmit="handleNewOrder(event)">
+                    <div class="form-group">
+                        <label>Order Details | تفاصيل الطلب</label>
+                        <textarea id="orderDetails" required placeholder="Enter your order details... | أدخل تفاصيل طلبك..." rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address | عنوان التوصيل</label>
+                        <input type="text" id="orderAddress" required placeholder="Enter address or use current location | أدخل العنوان أو استخدم الموقع الحالي">
+                        <button type="button" class="location-btn" onclick="getCurrentLocation()">
+                            📍 Use Current Location | استخدم موقعي الحالي
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number | رقم الهاتف</label>
+                        <input type="tel" id="orderPhone" required placeholder="+20 123 456 7890">
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Notes | ملاحظات إضافية</label>
+                        <textarea id="orderNotes" placeholder="Any special requests... | أي طلبات خاصة..." rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Submit Order | إرسال الطلب</button>
+                        <button type="button" class="cancel-btn" onclick="hideNewOrderForm()">Cancel | إلغاء</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Orders Filters -->
+            <div class="orders-filters">
+                <button class="filter-btn active" onclick="filterOrders('all')">All | الكل</button>
+                <button class="filter-btn" onclick="filterOrders('pending')">Pending | قيد التنفيذ</button>
+                <button class="filter-btn" onclick="filterOrders('in_progress')">In Progress | جاري التنفيذ</button>
+                <button class="filter-btn" onclick="filterOrders('completed')">Completed | المُنفذة</button>
+                <button class="filter-btn" onclick="filterOrders('cancelled')">Cancelled | الملغاة</button>
+            </div>
+
+            <!-- Orders List -->
+            <div class="orders-section">
+                <h2>My Orders | طلباتي</h2>
+                <div id="ordersList" class="orders-list">
+                    <!-- Orders will be loaded here dynamically -->
+                    <div class="no-orders">
+                        <p>No orders yet | لا توجد طلبات بعد</p>
+                        <p class="small-text">Start ordering now! | ابدأ بالطلب الآن!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <div id="orderModalContent">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Etlob Ya Fandem. All rights reserved | جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/database.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
